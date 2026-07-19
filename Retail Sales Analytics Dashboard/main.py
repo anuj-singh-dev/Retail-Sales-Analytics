@@ -258,3 +258,56 @@ box["boxes"][0].set_facecolor("skyblue")
 plt.tight_layout()
 plt.savefig("images/Sales_Distribution_and_Outliers.png")
 plt.show()
+
+
+
+
+# ===============================
+# Retail Sales Analytics Dashboard
+# ===============================
+
+# chart 1
+plt.figure(figsize=(15,10))
+plt.subplot(2,2,1)
+plt.bar(category_sales.index,category_sales.values, color = "steelblue")
+plt.xlabel("Category", fontsize = 12, fontweight ="bold")
+plt.ylabel("Total Sales", fontsize = 12, fontweight ="bold")
+plt.title("Sales by Category", fontsize = 14, fontweight ="bold")
+plt.grid(axis="y", linestyle ="--", alpha =0.7)
+
+# chart 2
+plt.subplot(2,2,2)
+plt.plot(sales_by_year.index, sales_by_year.values, marker="o", linewidth=2, markersize=8)
+plt.title("SALES BY YEAR", fontweight = "bold", fontsize = 14)
+plt.xlabel("YEAR", fontweight = "bold", fontsize = 15)
+plt.ylabel("TOTAL SALES", fontweight = "bold", fontsize = 15)
+plt.grid(True, linestyle="--", alpha=0.6)
+
+# chart 3
+plt.subplot(2,2,3)
+plt.hist(data_set["sales"],bins=20, color="blue", edgecolor = "black", alpha=0.8)
+plt.title("Distribution of Sales Amounts",fontweight = "bold", fontsize = 14)
+plt.xlabel("sales",fontweight = "bold", fontsize = 15)
+plt.ylabel("Frequency",fontweight = "bold", fontsize = 15)
+plt.grid(axis="y", linestyle="--", alpha=0.6)
+
+# chart 4
+plt.subplot(2,2,4)
+plt.scatter(data_set["sales"], data_set["profit"],cmap="royalblue", s=40, alpha=0.7)
+plt.title("Relationship between Sales and Profit",fontweight = "bold", fontsize = 14)
+plt.xlabel("Sales",fontweight = "bold", fontsize = 13)
+plt.ylabel("Profit",fontweight = "bold", fontsize = 13)
+plt.grid(axis="both", linestyle="--", alpha=0.6)
+
+plt.suptitle("Retail Sales Analytical Dashboard",
+             fontsize = 24,
+             fontweight = "bold")
+
+plt.tight_layout(rect=[0, 0, 1, 0.96])
+plt.savefig(
+    "images/retail_sales_dashboard.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.show()
