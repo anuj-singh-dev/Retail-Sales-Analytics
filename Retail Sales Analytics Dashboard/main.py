@@ -173,6 +173,16 @@ print(f"Total sales:{region_total_sales[top_region_sales]}")
 sales_by_year = data_set.groupby("year")["sales"].sum()
 print(f"sales by year :{sales_by_year}")
 
+# monthly sales
+monthly_sales = data_set.groupby("month_name")["sales"].sum()
+print(monthly_sales)
+
+#  HIGHEST REVENUE PRODUCTS
+
+top_product = (
+    data_set.groupby("product_name")["sales"].sum().sort_values(ascending=False).head(10)
+)
+print(f"Top 10 products with highest sales :{top_product}")
 
 # phase 6: data visualization
 
@@ -259,8 +269,37 @@ plt.tight_layout()
 plt.savefig("images/Sales_Distribution_and_Outliers.png")
 plt.show()
 
+# line chart to show months with highest sales 
+plt.figure(figsize=(8,5))
+plt.plot(monthly_sales.index, monthly_sales.values, marker ="o", color = "lightgreen")
+for xi, yi in zip(monthly_sales.index, monthly_sales.values):
+    plt.annotate(f'({xi},{yi})',
+                 (xi,yi),
+                 textcoords="offset points",
+                 xytext=(0,10),
+                    ha = "center"
 
+    )
+plt.title("Month-Wise Sales",fontweight = "bold", fontsize = 20)
+plt.xlabel("Months",fontweight = "bold", fontsize = 13)
+plt.ylabel("Sales",fontweight = "bold", fontsize = 13)
+plt.grid(axis="both", linestyle="--", alpha=0.6)
+plt.tight_layout()
+plt.savefig("images/month-wise-sales.png")
+plt.show()
 
+# bar chart to show (top 10 product by sales)
+plt.figure(figsize=(8,5))
+plt.barh(top_product.index, top_product.values, color = "green")
+plt.title("Top 10 Product By Sales",
+          fontweight = "bold",
+          fontsize = 12)
+plt.xlabel("Total Sales", fontsize=12, fontweight="bold")
+plt.ylabel("Product Name",fontsize=12, fontweight="bold")
+plt.gca().invert_yaxis()
+plt.tight_layout()
+plt.savefig("images/top_sold_prd.png")
+plt.show()
 
 # ===============================
 # Retail Sales Analytics Dashboard
